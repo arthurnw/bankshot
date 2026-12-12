@@ -222,6 +222,10 @@ func (m *Monitor) processPendingPorts() {
 					break
 				}
 			}
+
+			// The port closed within the debounce window. Drop it so each
+			// tick stops re-reading the socket tables for it.
+			delete(m.pendingPorts, portNum)
 		}
 	}
 }
